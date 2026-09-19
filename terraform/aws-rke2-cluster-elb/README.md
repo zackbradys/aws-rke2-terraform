@@ -9,7 +9,11 @@ git clone https://github.com/zackbradys/aws-rke2-terraform.git
 cd terraform/aws-rke2-cluster-elb
 ```
 
-**Step 2:** Update the variables in [terraform.tfvars](terraform.tfvars)
+**Step 2:** Copy the example variables file and update the variables in `terraform.tfvars`:
+
+```bash
+cp terraform.tfvars.example terraform.tfvars
+```
 
 **Step 3:** Run the Terraform commands
 

@@ -19,6 +19,11 @@ variable "key_pair_name" {
   description = "(Required) The AWS Key Pair name to use for the instance(s)."
 }
 
+variable "ami_id" {
+  type        = string
+  description = "(Required) The AWS AMI ID to use for the instance(s)."
+}
+
 variable "domain" {
   type        = string
   description = "(Required) The AWS Route53 Domain to use for the instance(s)."
@@ -37,15 +42,9 @@ variable "token" {
 }
 
 variable "vRKE2" {
-  default     = "v1.29"
+  default     = "v1.36"
   type        = string
   description = "(Optional) The RKE2 Version to use for the clusters(s)."
-}
-
-variable "ami_id" {
-  default     = "ami-02dfbd4ff395f2a1b"
-  type        = string
-  description = "(Optional) The AWS AMI ID to use for the instance(s)."
 }
 
 ### Networking Variables
@@ -106,19 +105,19 @@ variable "number_of_instances_worker" {
 
 ### Storage Variables
 variable "volume_size_control" {
-  default     = 128
+  default     = 256
   type        = number
   description = "(Optional) The AWS Volume Size to use for the instance(s)."
 }
 
 variable "volume_size_controls" {
-  default     = 128
+  default     = 256
   type        = number
   description = "(Optional) The AWS Volume Size to use for the instance(s)."
 }
 
 variable "volume_size_worker" {
-  default     = 128
+  default     = 1028
   type        = number
   description = "(Optional) The AWS Volume Size to use for the instance(s)."
 }

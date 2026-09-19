@@ -2,21 +2,13 @@
 
 # AWS RKE2 Terraform Guide
 
-## About Me
-
-A little bit about me and my history in the industry. If you have any questions, please reach out to me at zhbrady@zackbrady.com!
-
-- Former Contractor
-- U.S. Military Reservist
-- Open-Source Contributor
-- Built and Exited a Digital Firm
-- Active Volunteer Firefighter/EMT
-
 ## Introduction
 
-The intent of this repository is to provide a baseline deployment for an out of the box, secure, and highly available [Rancher Kubernetes Engine (RKE2)](https://docs.rke2.io) cluster on AWS, managed by Terraform. In this implementation, I wanted to remove most of the assumptions and complexities that you see in many deployments.
+The intent of this repository is to provide a baseline deployment for an out of the box, secure, and highly available [Rancher Kubernetes Engine (RKE2)](https://docs.rke2.io) cluster on AWS that is managed by Terraform.
 
-**Contributing:** Please utilize GitHubs features such as Issues, Forks, and Pull Requests to contribute!
+In this implementation, I wanted to remove most of the assumptions and complexities that you see in many deployments.
+
+**Contributing:** Please utilize GitHub features such as Issues, Forks, and Pull Requests to contribute!
 
 ## Prerequisites
 
