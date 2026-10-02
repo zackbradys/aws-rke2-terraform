@@ -79,7 +79,7 @@ resource "aws_security_group_rule" "aws_rke2_sg_ingress7" {
   from_port         = 10250
   to_port           = 10250
   protocol          = "TCP"
-  cidr_blocks       = ["0.0.0.0/0"]
+  cidr_blocks       = [var.vpc_cidr_block]
   security_group_id = aws_security_group.aws_rke2_sg.id
   depends_on        = [aws_security_group.aws_rke2_sg]
   description       = "Allow RKE2 Kubelet Communication"
@@ -90,7 +90,7 @@ resource "aws_security_group_rule" "aws_rke2_sg_ingress8" {
   from_port         = 2379
   to_port           = 2380
   protocol          = "TCP"
-  cidr_blocks       = ["0.0.0.0/0"]
+  cidr_blocks       = [var.vpc_cidr_block]
   security_group_id = aws_security_group.aws_rke2_sg.id
   depends_on        = [aws_security_group.aws_rke2_sg]
   description       = "Allow RKE2 ECTD Communication"
@@ -101,7 +101,7 @@ resource "aws_security_group_rule" "aws_rke2_sg_ingress9" {
   from_port         = 5473
   to_port           = 5473
   protocol          = "TCP"
-  cidr_blocks       = ["0.0.0.0/0"]
+  cidr_blocks       = [var.vpc_cidr_block]
   security_group_id = aws_security_group.aws_rke2_sg.id
   depends_on        = [aws_security_group.aws_rke2_sg]
   description       = "Allow RKE2 Calico Communication"
@@ -112,7 +112,7 @@ resource "aws_security_group_rule" "aws_rke2_sg_ingress10" {
   from_port         = 8472
   to_port           = 8472
   protocol          = "UDP"
-  cidr_blocks       = ["0.0.0.0/0"]
+  cidr_blocks       = [var.vpc_cidr_block]
   security_group_id = aws_security_group.aws_rke2_sg.id
   depends_on        = [aws_security_group.aws_rke2_sg]
   description       = "Allow RKE2 VXLAN Communication"

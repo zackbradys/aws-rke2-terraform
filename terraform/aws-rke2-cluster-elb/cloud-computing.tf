@@ -16,6 +16,12 @@ resource "aws_instance" "aws_ec2_instance_control" {
     vRKE2  = "${var.vRKE2}"
   })
 
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
+
   tags = {
     Name = "${var.prefix}-cp-0${count.index + 1}"
   }
@@ -50,6 +56,12 @@ resource "aws_instance" "aws_ec2_instance_controls" {
     vRKE2  = "${var.vRKE2}"
   })
 
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
+
   tags = {
     Name = "${var.prefix}-cps-0${count.index + 1}"
   }
@@ -83,6 +95,12 @@ resource "aws_instance" "aws_ec2_instance_worker" {
     TOKEN  = "${var.token}"
     vRKE2  = "${var.vRKE2}"
   })
+
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
 
   tags = {
     Name = "${var.prefix}-wk-0${count.index + 1}"

@@ -5,6 +5,9 @@ export DOMAIN=${DOMAIN}
 export TOKEN=${TOKEN}
 export vRKE2=${vRKE2}
 
+### Create Script Directory
+mkdir -p /opt/rancher
+
 ### Apply System Settings
 cat << EOF >> /etc/sysctl.conf
 ### Modified System Settings
@@ -15,7 +18,6 @@ kernel.panic=10
 kernel.panic_on_oops=1
 vm.max_map_count = 262144
 net.ipv4.ip_local_port_range=1024 65000
-net.core.somaxconn=10000
 net.ipv4.tcp_tw_reuse=1
 net.ipv4.tcp_fin_timeout=15
 net.core.somaxconn=4096
@@ -189,7 +191,7 @@ plugins:
 EOF
 
 ### Download and Install RKE2 Server
-curl -sfL https://get.rke2.io | INSTALL_RKE2_CHANNEL=$vRKE2 INSTALL_RKE2_TYPE=server sh -
+until curl -sfL https://get.rke2.io | INSTALL_RKE2_CHANNEL=$vRKE2 INSTALL_RKE2_TYPE=server sh - && systemctl cat rke2-server.service > /dev/null 2>&1; do sleep 10; done
 
 ### Setup RKE2 Control Finalizers
 cat << EOF >> /opt/rancher/rke2-control-nodes-finalizer.txt

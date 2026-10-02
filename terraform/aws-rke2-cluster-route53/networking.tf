@@ -65,19 +65,19 @@ resource "aws_subnet" "aws_rke2_public_subnet3" {
 }
 
 resource "aws_route_table_association" "aws_rke2_public_rta1" {
-  subnet_id      = aws_subnet.aws_rke2_subnet1.id
-  route_table_id = aws_route_table.aws_rke2_rtb.id
-  depends_on     = [aws_route_table.aws_rke2_rtb]
+  subnet_id      = aws_subnet.aws_rke2_public_subnet1.id
+  route_table_id = aws_route_table.aws_rke2_public_rtb.id
+  depends_on     = [aws_route_table.aws_rke2_public_rtb]
 }
 
 resource "aws_route_table_association" "aws_rke2_public_rta2" {
-  subnet_id      = aws_subnet.aws_rke2_subnet2.id
-  route_table_id = aws_route_table.aws_rke2_rtb.id
-  depends_on     = [aws_route_table.aws_rke2_rtb]
+  subnet_id      = aws_subnet.aws_rke2_public_subnet2.id
+  route_table_id = aws_route_table.aws_rke2_public_rtb.id
+  depends_on     = [aws_route_table.aws_rke2_public_rtb]
 }
 
 resource "aws_route_table_association" "aws_rke2_public_rta3" {
-  subnet_id      = aws_subnet.aws_rke2_subnet3.id
-  route_table_id = aws_route_table.aws_rke2_rtb.id
-  depends_on     = [aws_route_table.aws_rke2_rtb]
+  subnet_id      = aws_subnet.aws_rke2_public_subnet3.id
+  route_table_id = aws_route_table.aws_rke2_public_rtb.id
+  depends_on     = [aws_route_table.aws_rke2_public_rtb]
 }
