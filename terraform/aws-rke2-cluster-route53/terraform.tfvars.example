@@ -11,7 +11,7 @@ secret_key = ""
 key_pair_name = ""
 
 ### (Required) The AWS AMI ID to use for the instance(s).
-ami_id = "ami-065cd998ed8162897"
+ami_id = "ami-0f10001f8e372b3a6"
 
 ### (Required) The AWS Route53 Domain to use for the instance(s).
 domain = "example.com"
